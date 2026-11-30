@@ -1,4 +1,41 @@
 <!-- ============================================================ -->
+<!-- RESPONSE: LangGraph Step 2 – swap the driver to Snowflake Cortex AI | 2026-11-30 -->
+<!-- ============================================================ -->
+
+## Step 2 (alt): Use Snowflake Cortex AI as the driver
+
+Nice, that makes things easier. Cortex works as a direct swap. Cortex REST API has an OpenAI-compatible Chat Completions endpoint at `/api/v2/cortex/v1/chat/completions` that works with all its models, so LangChain's OpenAI package can talk to it. You only change the driver, and the road stays the same. 🚗
+
+**What you need:** your Snowflake account URL, a Programmatic Access Token (PAT) for authentication, and a model name.
+
+Install with `npm install @langchain/openai`, then in `step2.mjs` replace only the Gemini import and the `llm` block with this:
+
+```js
+import { ChatOpenAI } from "@langchain/openai";
+
+const llm = new ChatOpenAI({
+  model: "claude-sonnet-4-5", // or any model your account has
+  apiKey: process.env.SNOWFLAKE_PAT,
+  temperature: 0,
+  configuration: {
+    baseURL: "https://<account-identifier>.snowflakecomputing.com/api/v2/cortex/v1",
+  },
+});
+```
+
+Run it with `SNOWFLAKE_PAT=your_token node step2.mjs`.
+
+⚠️ **Two safety checks, since this is your work account:**
+- **Never commit the PAT or your account URL to GitHub.** Keep them in environment variables only.
+- Check that your company allows using Cortex for personal learning projects. Some banks restrict this, so ask your team first if you're not sure.
+
+If the model name fails, ask your Snowflake admin which models your account can use. Tell me what you get!
+
+Source: [Snowflake Cortex REST API docs](https://docs.snowflake.com/en/user-guide/snowflake-cortex/open_ai_sdk)
+
+---
+
+<!-- ============================================================ -->
 <!-- RESPONSE: LangGraph Step 2 – LLM as the driver (Gemini) | 2026-11-30 -->
 <!-- ============================================================ -->
 
