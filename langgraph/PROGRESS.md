@@ -71,6 +71,16 @@ For one decision, a function and a switch is enough. LangGraph earns its place w
 - **Questions to prepare for**: business value and time saved; accuracy and avoiding made-up answers; data and security (Cortex runs inside Snowflake); compliance and human review before replies reach customers; why LangGraph instead of a simple script; testing and cost per query.
 - **Difference from general assistants like Copilot**: general vs specialised (knows our products and process), chatting vs doing (routes, uses tools, drafts, pauses for approval), and control (every step defined, predictable and auditable).
 
+### Side topics covered (voice chat, 2 Dec)
+- **ML layers**: machine learning = learn patterns from examples; neural networks = one way to do ML; creating a model = training a neural network (PyTorch/TensorFlow); an LLM = a giant neural network trained on text; LangGraph only *uses* a ready-made LLM. Car analogy: ML builds the engine in the factory, LangGraph is driving the finished car.
+- **Model-building words**: data (examples), feature (the clue you look at, e.g. height), label (the answer to predict, e.g. shoe size), model/weights (the recipe), loss (the taste test), optimiser (adjusts the recipe), training (repeat guess-check-adjust), evaluation (test on unseen data). Feature selection = picking clues that actually help.
+- **When a tiny trained model beats an LLM**: lots of numeric data, very high volume/low cost, or data that can't go to an LLM. A fixed lookup table (e.g. postcode -> rate) should stay a lookup, not a model.
+- **Am I on the right path?** Yes: LangChain/LangGraph is the main path for a React/Node developer. Training models is background knowledge.
+- **AI full stack**: frontend (React/Next.js, streaming chat UI), backend (Node/Python APIs calling the LLM), AI layer (LangChain/LangGraph, prompts, tools, agents), data layer (normal DB + vector DB), ops (deploy, cost, answer-quality testing).
+- **Vector database**: searches by meaning, not exact words. Text -> embedding (a list of numbers) -> stored -> question also embedded -> closest matches found. Examples: Pinecone, Chroma, pgvector.
+- **RAG**: retrieval-augmented generation = find the right docs (vector DB does the finding), then give them to the LLM to answer. Open-book exam: the vector DB is the index, RAG is the habit of looking it up before answering.
+- **Team project idea**: help managers/POs; first ask them "what's the most boring, repetitive part of your week?" Likely quick win: an agent that reads Jira and writes the weekly status update.
+
 ### Small gotchas
 - .mjs tells Node the file uses import syntax. Alternative: "type": "module" in package.json and use .js.
 - Python is more common for AI in industry; the concepts are the same in JS, so I can switch later.
